@@ -1,4 +1,3 @@
-
 <div>
   <div
     *ngIf="previewopen"
@@ -157,8 +156,8 @@
               [ngClass]="{
                 'bg-gray-300':
                   (selectedNumbers[rowIndex] &&
-                    num <= selectedNumbers[rowIndex]['range']) ||
-                  selectedNumbers[rowIndex]['range'] == null,
+                    num <= selectedNumbers[rowIndex]['skillrange']) ||
+                  selectedNumbers[rowIndex]['skillrange'] == null,
 
                 'border-r': num === 3 || num === 6 || num === 8 || num === 10
               }"
@@ -245,7 +244,7 @@
             </td>
             <td class="border text-gray-400">
               <input
-                [(ngModel)]="eacarray[i]['Degree']"
+                [(ngModel)]="eacarray[i]['degree']"
                 class="text-center w-25 outline-none placeholder-gray-400 text-black"
                 type="text"
                 placeholder="Degree"
@@ -254,7 +253,7 @@
             </td>
             <td class="border text-gray-400">
               <input
-                [(ngModel)]="eacarray[i]['Grade']"
+                [(ngModel)]="eacarray[i]['grade']"
                 class="text-center w-28 outline-none placeholder-gray-400 text-black"
                 type="text"
                 placeholder="Grade"
@@ -285,21 +284,21 @@
             </td>
             <td class="pr-13.5 pl-13.5 border text-gray-400">
               <input
-                [(ngModel)]="languagefluencyarr[i]['speak']"
+                [(ngModel)]="languagefluencyarr[i]['can_speak']"
                 type="checkbox"
                 (ngModelChange)="lffun()"
               /><label> Speak</label>
             </td>
             <td class="pr-15.5 pl-15.5 border text-gray-400">
               <input
-                [(ngModel)]="languagefluencyarr[i]['read']"
+                [(ngModel)]="languagefluencyarr[i]['can_read']"
                 type="checkbox"
                 (ngModelChange)="lffun()"
               /><label> Read</label>
             </td>
             <td class="pr-14 pl-14 border text-gray-400">
               <input
-                [(ngModel)]="languagefluencyarr[i]['write']"
+                [(ngModel)]="languagefluencyarr[i]['can_write']"
                 type="checkbox"
                 (ngModelChange)="lffun()"
               /><label> Write</label>
@@ -399,7 +398,6 @@
           <div
             class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-full w-0 h-0 border-t-4 border-b-4 border-r-4 border-t-transparent border-b-transparent border-r-gray-600"
           ></div>
-           
         </div>
         <div *ngIf="showlinks == true" class="absolute">
           <h1 class="text-[13px]">{{ link }}</h1>
@@ -420,7 +418,7 @@
           >
             New Link
           </button>
-    
+
           <button
             (click)="changelink()"
             *ngIf="clickingfornewlink == false"
@@ -429,11 +427,7 @@
             Ok, Get New Link
           </button>
         </div>
-
-        
       </div>
-
-      
     </div>
   </div>
 
@@ -603,7 +597,7 @@
               [ngClass]="{
                 'bg-gray-300':
                   previewdata[6][rowIndex] &&
-                  num <= previewdata[6][rowIndex]['range'],
+                  num <= previewdata[6][rowIndex]['skillrange'],
                 'border-r': num === 3 || num === 6 || num === 8 || num === 10
               }"
             >
@@ -681,6 +675,7 @@
           >
             <td class="border text-gray-400">
               <input
+                readonly
                 [(ngModel)]="previewdata[9][i]['graduationyear']"
                 class="text-center outline-none placeholder-gray-400 text-black"
                 type="text"
@@ -689,6 +684,7 @@
             </td>
             <td class="border text-gray-400">
               <input
+                readonly
                 [(ngModel)]="previewdata[9][i]['school']"
                 class="text-center w-82 outline-none placeholder-gray-400 text-black"
                 type="text"
@@ -697,7 +693,8 @@
             </td>
             <td class="border text-gray-400">
               <input
-                [(ngModel)]="previewdata[9][i]['Degree']"
+                readonly
+                [(ngModel)]="previewdata[9][i]['degree']"
                 class="text-center w-25 outline-none placeholder-gray-400 text-black"
                 type="text"
                 placeholder="Degree"
@@ -705,7 +702,8 @@
             </td>
             <td class="border text-gray-400">
               <input
-                [(ngModel)]="previewdata[9][i]['Grade']"
+                readonly
+                [(ngModel)]="previewdata[9][i]['grade']"
                 class="text-center w-28 outline-none placeholder-gray-400 text-black"
                 type="text"
                 placeholder="Grade"
@@ -778,7 +776,10 @@
       ></textarea>
     </div>
 
-    <div *ngIf="rightbuttons"  class="fixed flex flex-col space-y-2 right-71 bottom-130">
+    <div
+      *ngIf="rightbuttons"
+      class="fixed flex flex-col space-y-2 right-71 bottom-130"
+    >
       <div class="relative inline-block group">
         <button (click)="previewdatasend()">
           <img

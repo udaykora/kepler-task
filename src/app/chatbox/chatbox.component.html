@@ -24,12 +24,14 @@
       class="w-full mb-4 p-2 border rounded focus:outline-none focus:ring focus:border-blue-300"
     >
       <option [ngValue]="null" disabled>Select a user</option>
-      <option *ngFor="let user of users" [ngValue]="user">
-        {{ user }}
+      <option *ngFor="let user of users let i = index" [ngValue]="user.Email">
+        {{ user.Email}}
       </option>
     </select>
 
-    <!-- Messages -->
+
+
+    
     <div
       *ngIf="selectedUser"
       class="flex-1 overflow-y-auto space-y-2 px-1 border rounded p-2 mb-2 bg-gray-50"
@@ -37,19 +39,18 @@
       <div *ngFor="let msg of messages">
         <div
           [ngClass]="{
-            'flex justify-end': msg.sender === currentUser,
-            'flex justify-start': msg.sender !== currentUser
+            'flex justify-end': msg.from === currentUser,
+            'flex justify-start': msg.from !== currentUser
           }"
         >
           <div
             [ngClass]="{
-              'bg-blue-600 text-white': msg.sender === currentUser,
-              'bg-gray-200 text-gray-800': msg.sender !== currentUser
+              'bg-blue-600 text-white': msg.from === currentUser,
+              'bg-gray-200 text-gray-800': msg.from !== currentUser
             }"
             class="p-3 rounded-2xl max-w-xs break-words"
           >
-
-            <span class="text-sm">{{ msg.content }}</span>
+            <span class="text-sm">{{ msg.message }}</span>
           </div>
         </div>
       </div>

@@ -3,11 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "concurrently \"npm run backend\" \"ng serve\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:flowbite-app": "node dist/flowbite-app/server/server.mjs"
+    "serve:ssr:flowbite-app": "node dist/flowbite-app/server/server.mjs",
+    "backend": "cd backend && npm start",
+    "dev": "npm start"
   },
   "private": true,
   "dependencies": {
@@ -27,8 +29,11 @@
     "express": "^4.18.2",
     "jquery": "^3.7.1",
     "lodash.isequal": "^4.5.0",
+    "nodemailer": "^7.0.3",
     "postcss": "^8.5.3",
     "rxjs": "~7.8.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
     "tailwindcss": "^4.1.4",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -42,6 +47,7 @@
     "@types/jquery": "^3.5.32",
     "@types/lodash.isequal": "^4.5.8",
     "@types/node": "^18.18.0",
+    "concurrently": "^9.1.2",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

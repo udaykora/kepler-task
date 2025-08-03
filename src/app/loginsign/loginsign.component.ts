@@ -1,12 +1,10 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SidebarService } from '../loginservice/loginservice';
 import { Router } from '@angular/router';
 import {
   getAuth,
-  sendSignInLinkToEmail,
-  isSignInWithEmailLink,
   sendPasswordResetEmail,
 } from '@angular/fire/auth';
 
@@ -18,11 +16,6 @@ import {
   styleUrls: ['./loginsign.component.css'],
 })
 export class LoginsignComponent {
-  // @Output() logincloseChanged = new EventEmitter<boolean>();
-  // @Output() sendemailsidebar = new EventEmitter<any>();
-
-  constructor(private sidebarservice: SidebarService, private router: Router) {}
-
   @Output() removelogin = new EventEmitter<boolean>();
 
   animation: boolean = true;
@@ -35,7 +28,7 @@ export class LoginsignComponent {
   forgotEmail: string = '';
   id: any = '';
 
-  entermail: string = 'u@gmail.com';
+  entermail: string = 'udaykora678@gmail.com';
   signemail: string = '';
   enterpassword: string = 'Udaykora';
   message: string = '';
@@ -48,6 +41,8 @@ export class LoginsignComponent {
 
   userType: string = 'regular';
   emailPlaceholder: string = 'Email';
+
+  constructor(private sidebarservice: SidebarService, private router: Router) {}
 
   removeloginfun() {
     this.animation = false;
@@ -64,12 +59,14 @@ export class LoginsignComponent {
         this.enterpassword
       );
 
+      console.log(isValidUser.success);
+
       if (this.entermail === '' || this.enterpassword === '') {
         this.message = 'Email/Password cannot be empty';
         this.loadinganim = false;
         return;
       }
-      if (!isValidUser) {
+      if (!isValidUser.success) {
         this.message = 'Wrong email/password';
         this.loadinganim = false;
         return;
@@ -112,7 +109,7 @@ export class LoginsignComponent {
           return;
         } else {
           this.sidebarservice.newemailsearch(this.signemail).then((data) => {
-            if (data) this.newuser();
+            if (!data.exists) this.newuser();
             else this.message1 = 'User Already Exists';
           });
         }
@@ -122,56 +119,41 @@ export class LoginsignComponent {
     }
   }
 
-  newuser() {
-    const auth = getAuth();
-    const actionCodeSettings = {
-      url:
-        'http://localhost:4200/mycv/signin?email=' +
-        encodeURIComponent(this.signemail),
+  async newuser() {
+    try {
+      const response = await fetch(`http://localhost:3000/generate-link?email=${encodeURIComponent(this.signemail)}&mode=sign`);
 
-      handleCodeInApp: true,
-    };
-
-    sendSignInLinkToEmail(auth, this.signemail, actionCodeSettings)
-      .then(() => {
-        this.message1 = 'Verification link sent to the mail';
-      })
-      .catch((err) => console.error('Error sending link:', err));
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const data = await response.text();
+     if (data) this.message1 = "Verification link sent to the Mail"
+    } catch (error) {
+      console.error('Error generating link:', error);
+      throw error;
+    }
   }
 
-  // resetpassword() {
-  //   const auth = getAuth();
-  //   const email = this.forgotEmail;
-
-  //   const actionCodeSettings = {
-  //     url: 'http://localhost:4200/viewjob',
-  //     handleCodeInApp: true,
-  //   };
-
-  //   // sendPasswordResetEmail(auth, email, actionCodeSettings)
-  //   //   .then(() => {
-  //   //     console.log('Password reset email sent!');
-  //   //   })
-  //   //   .catch((error) => {
-  //   //     console.error('Error sending password reset email:', error);
-  //   //   });
-
-  resetpassword() {
-    const auth = getAuth();
-    const email = this.forgotEmail;
-    sendPasswordResetEmail(auth, email)
-      .then(() => {
-        alert('Reset email sent!');
-      })
-      .catch((error) => {
-        console.error('Error:', error.message);
-      });
+  async resetpassword() {
+    try {
+      const response = await fetch(`http://localhost:3000/generate-link?email=${encodeURIComponent(this.forgotEmail)}&mode=resetpass`);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const data = await response.text();
+      if (data) this.message1 = "Reset link sent to the Mail"
+      
+      
+    } catch (error) {
+      console.error('Error generating link:', error);
+      throw error;
+    }
+   
   }
-
-  // sendPasswordResetEmail(auth, email, {
-  //   url: 'http://localhost:4200/mycv', // 👈 custom Angular route
-  //   handleCodeInApp: true, // 👈 tells Firebase not to show its UI
-  // });
 
   changetologin() {
     this.login = true;
@@ -197,8 +179,4 @@ export class LoginsignComponent {
       this.emailPlaceholder = 'Business Email';
     }
   }
-
-  // loginpageclose() {
-  //   this.logincloseChanged.emit(false);
-  // }
 }
